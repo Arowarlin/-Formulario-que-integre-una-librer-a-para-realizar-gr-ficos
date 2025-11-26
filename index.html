@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Calificaciones - Arowarlin Suarez</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Dashboard Académico</h1>
+                <div class="student-info">
+                    <p><strong>Estudiante:</strong> Arowarlin Suarez</p>
+                    <p><strong>Matrícula:</strong> 100679806</p>
+                    <p><strong>Universidad:</strong> UASD</p>
+                </div>
+            </div>
+        </header>
+
+        
+        <section class="form-section">
+            <h2>📝 Registrar Nueva Calificación</h2>
+            <form id="gradeForm">
+                <div class="form-group">
+                    <label for="subjectName">Materia:</label>
+                    <input type="text" id="subjectName" placeholder="Ej: Programación Web" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="grade">Calificación (0-100):</label>
+                    <input type="number" id="grade" min="0" max="100" placeholder="85" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="credits">Créditos:</label>
+                    <input type="number" id="credits" min="1" max="6" placeholder="3" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="semester">Semestre:</label>
+                    <select id="semester" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="1">Semestre 1</option>
+                        <option value="2">Semestre 2</option>
+                        <option value="3">Semestre 3</option>
+                        <option value="4">Semestre 4</option>
+                        <option value="5">Semestre 5</option>
+                        <option value="6">Semestre 6</option>
+                        <option value="7">Semestre 7</option>
+                        <option value="8" selected>Semestre 8</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">➕ Agregar Calificación</button>
+                <button type="button" class="btn btn-secondary" onclick="loadSampleData()">📥 Cargar Datos de Ejemplo</button>
+            </form>
+        </section>
+
+        
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>Promedio General</h3>
+                <p class="stat-value" id="avgGrade">0.00</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Materias</h3>
+                <p class="stat-value" id="totalSubjects">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Créditos Totales</h3>
+                <p class="stat-value" id="totalCredits">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Calificación Más Alta</h3>
+                <p class="stat-value" id="highestGrade">-</p>
+            </div>
+        </section>
+
+        
+        <section class="charts-section">
+            <div class="chart-container">
+                <h2>📈 Calificaciones por Materia</h2>
+                <canvas id="barChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h2>🥧 Distribución de Créditos</h2>
+                <canvas id="pieChart"></canvas>
+            </div>
+            
+            <div class="chart-container full-width">
+                <h2>📊 Progreso por Semestre</h2>
+                <canvas id="lineChart"></canvas>
+            </div>
+            
+            <div class="chart-container full-width">
+                <h2>🎯 Rendimiento Académico (Radar)</h2>
+                <canvas id="radarChart"></canvas>
+            </div>
+        </section>
+
+        
+        <section class="table-section">
+            <h2>📋 Registro de Calificaciones</h2>
+            <div class="table-controls">
+                <button class="btn btn-danger" onclick="clearAllData()">🗑️ Limpiar Todos los Datos</button>
+                <button class="btn btn-info" onclick="exportData()">💾 Exportar Datos (JSON)</button>
+            </div>
+            <div class="table-container">
+                <table id="gradesTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Materia</th>
+                            <th>Calificación</th>
+                            <th>Créditos</th>
+                            <th>Semestre</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="6" class="no-data">No hay datos registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        
+        <footer class="footer">
+            <p>© 2025 Sistema Académico UASD - Desarrollado por Arowarlin Suarez</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
